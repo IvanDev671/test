@@ -21,7 +21,7 @@ class BookController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'actions' => ['index', 'view', 'subscribe'],
+                        'actions' => ['index', 'view', 'subscribe', 'top'],
                         'roles' => ['?', '@'],
                     ],
                     [
@@ -38,7 +38,7 @@ class BookController extends Controller
     {
         $dataProvider = new ActiveDataProvider([
             'query' => Book::find(),
-            'pagination' => ['pageSize' => 20],
+            'pagination' => ['pageSize' => 10],
         ]);
 
         return $this->render('index', ['dataProvider' => $dataProvider]);
@@ -111,6 +111,24 @@ class BookController extends Controller
         ]);
     }
 
+    public function actionTop($year = null)
+    {
+        $year = $year ?: date('Y');
+
+        $authors = \app\models\Author::find()
+            ->select(['author.*', 'book_count' => 'COUNT(b.id)'])
+            ->joinWith('books b')
+            ->where(['b.year' => $year])
+            ->groupBy('author.id')
+            ->orderBy(['book_count' => SORT_DESC])
+            ->limit(10)
+            ->all();
+
+        return $this->render('top', [
+            'authors' => $authors,
+            'year' => $year,
+        ]);
+    }
 
     public function actionDelete($id)
     {

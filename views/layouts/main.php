@@ -41,7 +41,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         'options' => ['class' => 'navbar-nav'],
         'items' => [
             ['label' => 'Авторы', 'url' => ['/author/index']],
-            ['label' => 'Отчет топ авторов', 'url' => ['/report/top-authors']],
+            ['label' => 'Отчет топ авторов', 'url' => ['/book/top']],
             Yii::$app->user->isGuest
                 ? ['label' => 'Войти', 'url' => ['/user/login']]
                 : '<li class="nav-item">'

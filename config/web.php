@@ -58,6 +58,7 @@ $config = [
             'showScriptName' => false,
             'rules' => [
                 'author/subscribe/<author_id:\d+>' => 'author/subscribe',
+                'authors/top/<year:\d+>' => 'author/top',
             ],
         ],
         'sms' => [
